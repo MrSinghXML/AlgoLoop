@@ -1,0 +1,49 @@
+.columnPanel{position:fixed;z-index:15000;overflow:auto;width:285px;max-height:calc(100dvh - 12px);max-width:98vw;padding:4px;background:white;border:1px solid #999;box-shadow:2px 3px 6px #0003;color:#242424;font:13px 'Segoe UI',sans-serif}
+.columnPanel>button{display:flex;align-items:center;background:white;gap:12px;width:100%;padding:6px 8px;color:inherit;border:1px solid transparent;text-align:left;font:inherit}
+.columnPanel>button:hover:enabled{background:#e5f1fc;border-color:#a7cce8}
+.columnPanel svg{width:17px;height:17px;color:#37699d}
+.columnPanel button:disabled{opacity:.45}
+.columnPanel input[type=search],.columnPanel .rulePair input,.columnPanel select{color:#111;border:1px solid #a9a9a9;font:inherit;background:#fff;padding:4px;width:100%;border-radius:0;min-width:0}
+.columnPanel input[type=search]{margin:4px 0}
+.columnPanel .valueChecks{height:194px;overflow:auto;border:1px solid #ccc;padding:2px 4px}
+.columnPanel label{font:inherit;color:#222;display:flex;align-items:center;gap:7px;white-space:nowrap;padding:3px 5px;cursor:pointer}
+.columnPanel label:hover{background:#def0ff}
+.columnPanel input[type=checkbox],.columnPanel input[type=radio]{width:15px;height:15px;flex-shrink:0;accent-color:#2676bd}
+.columnPanel .filterButtons{display:flex;gap:8px;justify-content:flex-end;padding:8px 4px 4px}
+.filterButtons button,.tagCreate button{font:13px 'Segoe UI';color:#111;border:1px solid #999;min-width:72px;background:#f2f2f2;border-radius:0;padding:5px 10px}
+.filterButtons button:first-child,.filterButtons button:hover,.tagCreate button:hover{border-color:#0078d7;background:#eaf4ff}
+.advancedFields{border-top:1px solid #ccc;margin:4px;padding-top:8px}
+.advancedFields label{display:inline-flex}
+.rulePair{display:grid;gap:5px;margin:7px 0}
+.desk .workspace .tagGrid .newTag{background:#287d36;color:white;padding:6px 12px}
+.desk .tagGrid th,.desk .tagGrid td{white-space:nowrap}
+.desk .tagGrid td{text-align:center}
+.desk .tagGrid td:nth-child(4){text-align:left;min-width:170px}
+.desk .tagGrid td input:not([type=checkbox]){width:100%;height:25px;border:1px solid #a9a9a9;background:white;text-transform:uppercase}
+.desk .tagGrid .newStrategy td:last-child{text-align:left}
+.desk .tagGrid .newStrategy button{border:1px solid #ccc;padding:3px 9px;margin-right:6px}
+.desk .tagGrid [role=alert],.tagCreate [role=alert]{color:#b31919}
+.tagInstructions{padding:14px 15px;color:#0969a6}
+.tagInstructions p{margin-top:5px;color:#444}
+.desk .workspace .filter,.desk .logs .filter{display:inline-flex;vertical-align:middle;border:none;background:transparent;padding:0;cursor:pointer}
+.desk .workspace .filter:hover svg,.desk .logs .filter:hover svg,.desk .filter[aria-expanded=true] svg{color:#0078d7}
+.desk .group button{color:#145388;border:1px solid #a6bed4;padding:2px 8px;margin-left:6px;background:#eef7ff}
+.desk .portfolioGrid>thead>tr>th:nth-child(5){min-width:133px}
+.desk .portfolioGrid>thead>tr>th:nth-child(11){min-width:123px}
+.tagSelect{display:flex;position:relative;align-items:flex-end;gap:2px}
+.desk .classic .inlineFields .tagSelect select{width:110px;max-width:125px;text-transform:none}
+.desk .classic .tagSelect>button{width:23px;height:25px;padding:0;background:#3d3d3d;color:#8fda23;font:bold 19px Arial;border:0}
+.tagCreate{position:absolute;top:100%;left:0;background:#fff;padding:10px;box-shadow:2px 3px 6px #0004;border:1px solid #999;z-index:100;width:220px}
+.desk .classic .tagCreate label{display:block;max-width:none}
+.desk .classic .tagCreate input{width:100%;text-transform:uppercase;margin:4px 0 10px}
+.desk .classic .stepEdit{width:68px;color:#111;font-weight:600;border:0;border-radius:0;border-bottom:1px solid #dedede}
+.desk .classic .stepEdit::placeholder{opacity:1;color:#111}
+.desk .classic .stepEdit:focus{border-bottom:1px solid #197cbd}
+.desk .classic .legpane td:nth-child(9)>select{min-width:98px;max-width:112px}
+.desk .classic .timing .tagSelect .tagCreate{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.desk .classic .timing .tagSelect .tagCreate label,.desk .classic .timing .tagSelect .tagCreate p{grid-column:1/-1;display:grid}
+.desk .classic .timing .tagSelect .tagCreate input{width:196px;max-width:none;margin:4px 0}
+.desk .classic .timing .tagSelect .tagCreate button{min-width:0;width:100%}
+.desk .tagGrid .newStrategy td:nth-child(4){min-width:180px}
+.desk .portfolioGrid>tbody>tr>td:nth-child(5){text-align:left}
+.desk .group .hiddenEnabled{font-size:12px;color:#9d4300}

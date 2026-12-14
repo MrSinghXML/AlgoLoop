@@ -1,0 +1,12 @@
+duckdb==2.0.1
+numba==0.68.1
+fastapi==0.168.0
+pyarrow==22.0.0
+numpy==2.3.2
+pydantic==2.13.4
+scipy==1.18.1
+uvicorn==0.56.0
+pytest==9.2.0
+httpx==0.28.1
+pandas
+zstandard

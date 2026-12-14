@@ -1,0 +1,3360 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AlgoLoop",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/reports": {
+      "post": {
+        "summary": "Generate",
+        "operationId": "generate_reports_post",
+        "parameters": [
+          {
+            "name": "engine",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "tick",
+              "title": "Engine"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "History",
+        "operationId": "history_reports_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/{uid}/report.html": {
+      "get": {
+        "summary": "Report",
+        "operationId": "report_reports__uid__report_html_get",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Uid"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Download"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/{uid}/results": {
+      "get": {
+        "summary": "Details",
+        "operationId": "details_reports__uid__results_get",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Uid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/{uid}/trades.csv": {
+      "get": {
+        "summary": "Trades Csv",
+        "operationId": "trades_csv_reports__uid__trades_csv_get",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Uid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/{uid}": {
+      "delete": {
+        "summary": "Archive",
+        "operationId": "archive_reports__uid__delete",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Uid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ladder": {
+      "get": {
+        "summary": "Strikes",
+        "operationId": "strikes_ladder_get",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Day"
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Symbol"
+            }
+          },
+          {
+            "name": "engine",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "tick",
+              "title": "Engine"
+            }
+          },
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Dataset"
+            }
+          },
+          {
+            "name": "venue",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Venue"
+            }
+          },
+          {
+            "name": "entry_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 560,
+              "title": "Entry Min"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/guide": {
+      "get": {
+        "summary": "Guide",
+        "operationId": "guide_guide_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/verification": {
+      "get": {
+        "summary": "Verification",
+        "operationId": "verification_verification_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/preview": {
+      "post": {
+        "summary": "Preview",
+        "operationId": "preview_preview_post",
+        "parameters": [
+          {
+            "name": "engine",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "tick",
+              "title": "Engine"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/validate": {
+      "post": {
+        "summary": "Validate",
+        "operationId": "validate_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/strategy-tags": {
+      "get": {
+        "summary": "Strategy Tags",
+        "operationId": "strategy_tags_strategy_tags_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/datasets": {
+      "get": {
+        "summary": "Datasets",
+        "operationId": "datasets_datasets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/backtests": {
+      "post": {
+        "summary": "Backtests",
+        "operationId": "backtests_backtests_post",
+        "parameters": [
+          {
+            "name": "engine",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "tick",
+              "title": "Engine"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrategyConfig"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/BacktestResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/TickResult"
+                    }
+                  ],
+                  "title": "Response Backtests Backtests Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trades.csv": {
+      "post": {
+        "summary": "Export Csv",
+        "operationId": "export_csv_trades_csv_post",
+        "parameters": [
+          {
+            "name": "engine",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "tick",
+              "title": "Engine"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrategyConfig"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BacktestResult": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Manifest Sha256"
+          },
+          "config": {
+            "$ref": "#/components/schemas/StrategyConfig"
+          },
+          "trades": {
+            "items": {
+              "$ref": "#/components/schemas/TradeRecord"
+            },
+            "type": "array",
+            "title": "Trades"
+          },
+          "daily": {
+            "items": {
+              "$ref": "#/components/schemas/Daily"
+            },
+            "type": "array",
+            "title": "Daily"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Metrics"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "manifest_sha256",
+          "config",
+          "trades",
+          "daily",
+          "metrics"
+        ],
+        "title": "BacktestResult"
+      },
+      "Carry": {
+        "additionalProperties": false,
+        "properties": {
+          "only_on_execution_day": {
+            "default": false,
+            "title": "Only On Execution Day",
+            "type": "boolean"
+          },
+          "mode": {
+            "default": "positional",
+            "enum": [
+              "positional",
+              "btst"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "start_day": {
+            "default": 1,
+            "maximum": 365,
+            "minimum": 1,
+            "title": "Start Day",
+            "type": "integer"
+          },
+          "sqoff_day": {
+            "default": 0,
+            "maximum": 364,
+            "minimum": 0,
+            "title": "Sqoff Day",
+            "type": "integer"
+          },
+          "gap_day": {
+            "default": 1,
+            "maximum": 30,
+            "minimum": 1,
+            "title": "Gap Day",
+            "type": "integer"
+          },
+          "sl_start": {
+            "default": "09:15:00",
+            "format": "time",
+            "title": "Sl Start",
+            "type": "string"
+          },
+          "sl_end": {
+            "default": "15:30:00",
+            "format": "time",
+            "title": "Sl End",
+            "type": "string"
+          },
+          "target_start": {
+            "default": "09:15:00",
+            "format": "time",
+            "title": "Target Start",
+            "type": "string"
+          },
+          "target_end": {
+            "default": "15:30:00",
+            "format": "time",
+            "title": "Target End",
+            "type": "string"
+          }
+        },
+        "title": "Carry",
+        "type": "object"
+      },
+      "Comparison": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "default": "none",
+            "enum": [
+              "none",
+              "on_sl",
+              "on_target"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "difference_percent": {
+            "minimum": 0,
+            "title": "Difference Percent",
+            "type": "number"
+          },
+          "min_points": {
+            "minimum": 0,
+            "title": "Min Points",
+            "type": "number"
+          },
+          "min_hold_seconds": {
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Min Hold Seconds",
+            "type": "integer"
+          },
+          "leg_sq_off": {
+            "enum": [
+              "high_premium",
+              "low_premium"
+            ],
+            "title": "Leg Sq Off",
+            "type": "string"
+          }
+        },
+        "required": [
+          "difference_percent",
+          "min_points",
+          "min_hold_seconds",
+          "leg_sq_off"
+        ],
+        "title": "Comparison",
+        "type": "object"
+      },
+      "Daily": {
+        "properties": {
+          "session": {
+            "type": "string",
+            "format": "date",
+            "title": "Session"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "filtered",
+              "no_signal",
+              "incomplete"
+            ],
+            "title": "Status"
+          },
+          "net_paise": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Paise"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session",
+          "status",
+          "net_paise"
+        ],
+        "title": "Daily"
+      },
+      "Fees": {
+        "properties": {
+          "brokerage": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Brokerage"
+          },
+          "stt": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Stt"
+          },
+          "exchange": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Exchange"
+          },
+          "gst": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Gst"
+          },
+          "sebi": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Sebi"
+          },
+          "stamp": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Stamp"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "brokerage",
+          "stt",
+          "exchange",
+          "gst",
+          "sebi",
+          "stamp"
+        ],
+        "title": "Fees"
+      },
+      "GroupLimits": {
+        "additionalProperties": false,
+        "properties": {
+          "profit_paise": {
+            "default": 0,
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Profit Paise",
+            "type": "integer"
+          },
+          "loss_paise": {
+            "default": 0,
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Loss Paise",
+            "type": "integer"
+          },
+          "lock_at": {
+            "default": 0,
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Lock At",
+            "type": "integer"
+          },
+          "lock_profit": {
+            "default": 0,
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Lock Profit",
+            "type": "integer"
+          },
+          "every": {
+            "default": 0,
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Every",
+            "type": "integer"
+          },
+          "trail_by": {
+            "default": 0,
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Trail By",
+            "type": "integer"
+          }
+        },
+        "title": "GroupLimits",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LegAction": {
+        "additionalProperties": false,
+        "properties": {
+          "quantity": {
+            "default": 100,
+            "exclusiveMinimum": 0,
+            "maximum": 1000000,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "quantity_percent": {
+            "default": true,
+            "title": "Quantity Percent",
+            "type": "boolean"
+          },
+          "risk_on": {
+            "default": 0,
+            "maximum": 100,
+            "minimum": -100,
+            "title": "Risk On",
+            "type": "integer"
+          },
+          "delay_seconds": {
+            "default": 0,
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Delay Seconds",
+            "type": "number"
+          },
+          "opposite_position": {
+            "default": false,
+            "title": "Opposite Position",
+            "type": "boolean"
+          },
+          "action": {
+            "enum": [
+              "sq_off_portfolio",
+              "sq_off_leg",
+              "execute_leg",
+              "re_execute_leg"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "leg_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Leg Id"
+          },
+          "max_count": {
+            "default": 1,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Max Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "LegAction",
+        "type": "object"
+      },
+      "LegConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "on_start": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/LegAction"
+            },
+            "maxItems": 24,
+            "title": "On Start",
+            "type": "array"
+          },
+          "hedge": {
+            "default": false,
+            "title": "Hedge",
+            "type": "boolean"
+          },
+          "target_lock": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LegLock"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "value_selection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ValueStrike"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "sl_wait_seconds": {
+            "default": 0,
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Sl Wait Seconds",
+            "type": "integer"
+          },
+          "idle": {
+            "default": false,
+            "title": "Idle",
+            "type": "boolean"
+          },
+          "day_from_start": {
+            "default": 0,
+            "maximum": 365,
+            "minimum": 0,
+            "title": "Day From Start",
+            "type": "integer"
+          },
+          "start_time": {
+            "anyOf": [
+              {
+                "format": "time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Start Time"
+          },
+          "after_target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LegAction"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "after_stop": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LegAction"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "wait_points": {
+            "default": 0,
+            "maximum": 1000000,
+            "minimum": -1000000,
+            "title": "Wait Points",
+            "type": "number"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9_-]{1,32}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "side": {
+            "enum": [
+              "buy",
+              "sell"
+            ],
+            "title": "Side",
+            "type": "string"
+          },
+          "right": {
+            "enum": [
+              "CE",
+              "PE"
+            ],
+            "title": "Right",
+            "type": "string"
+          },
+          "lots": {
+            "maximum": 10000,
+            "minimum": 1,
+            "title": "Lots",
+            "type": "integer"
+          },
+          "expiry": {
+            "default": "weekly",
+            "enum": [
+              "weekly",
+              "next_weekly",
+              "next_next_weekly",
+              "monthly",
+              "next_monthly",
+              "next_next_monthly",
+              "default"
+            ],
+            "title": "Expiry",
+            "type": "string"
+          },
+          "strike": {
+            "$ref": "#/components/schemas/Selection",
+            "default": {
+              "mode": "atm",
+              "value": 0.0,
+              "match": "nearest",
+              "tolerance": null
+            }
+          },
+          "wait_pct": {
+            "default": 0,
+            "exclusiveMinimum": -100,
+            "maximum": 1000,
+            "title": "Wait Pct",
+            "type": "number"
+          },
+          "stop": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Limit"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Limit"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "trail_points": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LegTrail"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "on_stop": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Reentry"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "on_target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Reentry"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "id",
+          "side",
+          "right",
+          "lots"
+        ],
+        "title": "LegConfig",
+        "type": "object"
+      },
+      "LegLock": {
+        "additionalProperties": false,
+        "properties": {
+          "reaches_paise": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Reaches Paise",
+            "type": "integer"
+          },
+          "floor_paise": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Floor Paise",
+            "type": "integer"
+          },
+          "step_paise": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 1000000000,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Step Paise"
+          },
+          "increment_paise": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 1000000000,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Increment Paise"
+          }
+        },
+        "required": [
+          "reaches_paise",
+          "floor_paise"
+        ],
+        "title": "LegLock",
+        "type": "object"
+      },
+      "LegTrail": {
+        "additionalProperties": false,
+        "properties": {
+          "every": {
+            "exclusiveMinimum": 0,
+            "title": "Every",
+            "type": "number"
+          },
+          "by": {
+            "exclusiveMinimum": 0,
+            "title": "By",
+            "type": "number"
+          },
+          "every_percent": {
+            "default": false,
+            "title": "Every Percent",
+            "type": "boolean"
+          },
+          "by_percent": {
+            "default": false,
+            "title": "By Percent",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "every",
+          "by"
+        ],
+        "title": "LegTrail",
+        "type": "object"
+      },
+      "Limit": {
+        "additionalProperties": false,
+        "properties": {
+          "unit": {
+            "enum": [
+              "points",
+              "percent",
+              "spot_points",
+              "spot_percent",
+              "spot_level",
+              "strike_points",
+              "strike_percent",
+              "absolute_premium"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "unit",
+          "value"
+        ],
+        "title": "Limit",
+        "type": "object"
+      },
+      "Lock": {
+        "additionalProperties": false,
+        "properties": {
+          "reaches_paise": {
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000,
+            "title": "Reaches Paise",
+            "type": "integer"
+          },
+          "floor_paise": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Floor Paise",
+            "type": "integer"
+          },
+          "step_paise": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 1000000000,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Step Paise"
+          },
+          "increment_paise": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 1000000000,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Increment Paise"
+          }
+        },
+        "required": [
+          "reaches_paise",
+          "floor_paise"
+        ],
+        "title": "Lock",
+        "type": "object"
+      },
+      "Metrics": {
+        "properties": {
+          "net_paise": {
+            "type": "integer",
+            "title": "Net Paise"
+          },
+          "win_rate_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Win Rate Pct"
+          },
+          "profit_factor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profit Factor"
+          },
+          "expectancy_paise": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expectancy Paise"
+          },
+          "max_drawdown_paise": {
+            "type": "integer",
+            "title": "Max Drawdown Paise"
+          },
+          "max_drawdown_pct": {
+            "type": "number",
+            "title": "Max Drawdown Pct"
+          },
+          "calmar": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calmar"
+          },
+          "sharpe": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sharpe"
+          },
+          "sortino": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sortino"
+          },
+          "max_wins": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Max Wins"
+          },
+          "max_losses": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Max Losses"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "net_paise",
+          "win_rate_pct",
+          "profit_factor",
+          "expectancy_paise",
+          "max_drawdown_paise",
+          "max_drawdown_pct",
+          "calmar",
+          "sharpe",
+          "sortino",
+          "max_wins",
+          "max_losses"
+        ],
+        "title": "Metrics"
+      },
+      "OpeningGap": {
+        "additionalProperties": false,
+        "properties": {
+          "min_gap_up": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Min Gap Up",
+            "type": "number"
+          },
+          "max_gap_up": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Max Gap Up",
+            "type": "number"
+          },
+          "min_gap_down": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Min Gap Down",
+            "type": "number"
+          },
+          "max_gap_down": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Max Gap Down",
+            "type": "number"
+          }
+        },
+        "title": "OpeningGap",
+        "type": "object"
+      },
+      "PremiumHedge": {
+        "additionalProperties": false,
+        "properties": {
+          "min_distance": {
+            "default": 5,
+            "maximum": 500,
+            "minimum": 0,
+            "title": "Min Distance",
+            "type": "integer"
+          },
+          "max_distance": {
+            "default": 20,
+            "maximum": 500,
+            "minimum": 0,
+            "title": "Max Distance",
+            "type": "integer"
+          },
+          "min_premium": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Min Premium",
+            "type": "number"
+          },
+          "max_premium": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Max Premium",
+            "type": "number"
+          },
+          "strike_step": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Strike Step",
+            "type": "number"
+          },
+          "max_ce_pe_spread": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Max Ce Pe Spread",
+            "type": "number"
+          },
+          "spread_percent": {
+            "default": false,
+            "title": "Spread Percent",
+            "type": "boolean"
+          },
+          "fail_action": {
+            "default": "stop_portfolio",
+            "enum": [
+              "ignore_field",
+              "stop_portfolio"
+            ],
+            "title": "Fail Action",
+            "type": "string"
+          }
+        },
+        "title": "PremiumHedge",
+        "type": "object"
+      },
+      "Range": {
+        "additionalProperties": false,
+        "properties": {
+          "monitoring_minutes": {
+            "default": 0,
+            "maximum": 375,
+            "minimum": 0,
+            "title": "Monitoring Minutes",
+            "type": "integer"
+          },
+          "excluded_leg_ids": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Excluded Leg Ids",
+            "type": "array"
+          },
+          "buffer_percent": {
+            "default": false,
+            "title": "Buffer Percent",
+            "type": "boolean"
+          },
+          "one_side_entry_only": {
+            "default": false,
+            "title": "One Side Entry Only",
+            "type": "boolean"
+          },
+          "range_end_time": {
+            "format": "time",
+            "title": "Range End Time",
+            "type": "string"
+          },
+          "buffer": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Buffer",
+            "type": "number"
+          },
+          "entry_at": {
+            "default": "any",
+            "enum": [
+              "any",
+              "range_high",
+              "range_low",
+              "ce_on_high_pe_on_low",
+              "pe_on_high_ce_on_low"
+            ],
+            "title": "Entry At",
+            "type": "string"
+          },
+          "opposite_side_sl": {
+            "default": false,
+            "title": "Opposite Side Sl",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "range_end_time"
+        ],
+        "title": "Range",
+        "type": "object"
+      },
+      "Reentry": {
+        "additionalProperties": false,
+        "properties": {
+          "quantity": {
+            "default": 100,
+            "exclusiveMinimum": 0,
+            "maximum": 1000000,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "quantity_percent": {
+            "default": true,
+            "title": "Quantity Percent",
+            "type": "boolean"
+          },
+          "opposite_position": {
+            "default": false,
+            "title": "Opposite Position",
+            "type": "boolean"
+          },
+          "delay_seconds": {
+            "default": 0,
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Delay Seconds",
+            "type": "number"
+          },
+          "mode": {
+            "enum": [
+              "immediate",
+              "cost",
+              "momentum"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "count": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Count",
+            "type": "integer"
+          },
+          "momentum_pct": {
+            "default": 0,
+            "exclusiveMinimum": -100,
+            "maximum": 1000,
+            "title": "Momentum Pct",
+            "type": "number"
+          }
+        },
+        "required": [
+          "mode",
+          "count"
+        ],
+        "title": "Reentry",
+        "type": "object"
+      },
+      "Selection": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "default": "atm",
+            "enum": [
+              "atm",
+              "steps",
+              "points",
+              "fixed",
+              "premium",
+              "delta",
+              "width"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "value": {
+            "default": 0,
+            "title": "Value",
+            "type": "number"
+          },
+          "match": {
+            "default": "nearest",
+            "enum": [
+              "nearest",
+              "lt",
+              "gt"
+            ],
+            "title": "Match",
+            "type": "string"
+          },
+          "tolerance": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tolerance"
+          }
+        },
+        "title": "Selection",
+        "type": "object"
+      },
+      "Signal": {
+        "additionalProperties": false,
+        "properties": {
+          "series": {
+            "enum": [
+              "spot",
+              "sma",
+              "rsi"
+            ],
+            "title": "Series",
+            "type": "string"
+          },
+          "period": {
+            "default": 1,
+            "maximum": 374,
+            "minimum": 1,
+            "title": "Period",
+            "type": "integer"
+          },
+          "op": {
+            "enum": [
+              "gt",
+              "lt"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "number"
+          }
+        },
+        "required": [
+          "series",
+          "op",
+          "threshold"
+        ],
+        "title": "Signal",
+        "type": "object"
+      },
+      "StrategyBreakout": {
+        "additionalProperties": false,
+        "properties": {
+          "strategy_for_breakout": {
+            "default": "long_straddle",
+            "enum": [
+              "long_call",
+              "short_call",
+              "long_put",
+              "short_put",
+              "long_straddle",
+              "short_straddle",
+              "long_strangle",
+              "short_strangle"
+            ],
+            "title": "Strategy For Breakout",
+            "type": "string"
+          },
+          "monitoring": {
+            "default": "rolling",
+            "enum": [
+              "rolling",
+              "static"
+            ],
+            "title": "Monitoring",
+            "type": "string"
+          },
+          "underlying": {
+            "default": "spot",
+            "enum": [
+              "spot",
+              "future",
+              "implied"
+            ],
+            "title": "Underlying",
+            "type": "string"
+          },
+          "based_on": {
+            "default": "start",
+            "enum": [
+              "start",
+              "high",
+              "low",
+              "average"
+            ],
+            "title": "Based On",
+            "type": "string"
+          },
+          "range_end_time": {
+            "anyOf": [
+              {
+                "format": "time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Range End Time"
+          },
+          "breakout_minutes": {
+            "default": 0,
+            "maximum": 375,
+            "minimum": 0,
+            "title": "Breakout Minutes",
+            "type": "integer"
+          },
+          "value": {
+            "exclusiveMaximum": 1000000,
+            "exclusiveMinimum": -1000000,
+            "title": "Value",
+            "type": "number"
+          },
+          "is_percent": {
+            "default": true,
+            "title": "Is Percent",
+            "type": "boolean"
+          },
+          "execute_actions": {
+            "default": "portfolio",
+            "enum": [
+              "portfolio",
+              "ce_legs",
+              "pe_legs",
+              "buy_legs",
+              "sell_legs"
+            ],
+            "title": "Execute Actions",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "title": "StrategyBreakout",
+        "type": "object"
+      },
+      "StrategyConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "default_expiry": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Default Expiry"
+          },
+          "user_limits": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GroupLimits"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "tag_limits": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GroupLimits"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "simulator_id": {
+            "default": "SIM1",
+            "pattern": "^SIM[1-9][0-9]{0,5}$",
+            "title": "Simulator Id",
+            "type": "string"
+          },
+          "strike_step": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 0.01,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Strike Step"
+          },
+          "allow_far_strikes": {
+            "default": false,
+            "title": "Allow Far Strikes",
+            "type": "boolean"
+          },
+          "tick_settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TickSettings"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "version": {
+            "const": "1",
+            "default": "1",
+            "title": "Version",
+            "type": "string"
+          },
+          "symbol": {
+            "pattern": "^[A-Z0-9&_-]{1,32}$",
+            "title": "Symbol",
+            "type": "string"
+          },
+          "venue": {
+            "enum": [
+              "NFO",
+              "BFO"
+            ],
+            "title": "Venue",
+            "type": "string"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          },
+          "end_date": {
+            "format": "date",
+            "title": "End Date",
+            "type": "string"
+          },
+          "entry": {
+            "default": "09:20:00",
+            "format": "time",
+            "title": "Entry",
+            "type": "string"
+          },
+          "square_off": {
+            "default": "15:15:00",
+            "format": "time",
+            "title": "Square Off",
+            "type": "string"
+          },
+          "weekdays": {
+            "default": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "items": {
+              "maximum": 4,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "title": "Weekdays",
+            "type": "array"
+          },
+          "dte": {
+            "default": [],
+            "items": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "title": "Dte",
+            "type": "array"
+          },
+          "underlying": {
+            "default": "spot",
+            "enum": [
+              "spot",
+              "future",
+              "synthetic"
+            ],
+            "title": "Underlying",
+            "type": "string"
+          },
+          "wait_reference": {
+            "default": "scheduled_open",
+            "enum": [
+              "scheduled_open",
+              "decision_close"
+            ],
+            "title": "Wait Reference",
+            "type": "string"
+          },
+          "signal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Signal"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "rate_bps": {
+            "default": 0,
+            "maximum": 5000,
+            "minimum": -1000,
+            "title": "Rate Bps",
+            "type": "integer"
+          },
+          "dividend_bps": {
+            "default": 0,
+            "maximum": 5000,
+            "minimum": 0,
+            "title": "Dividend Bps",
+            "type": "integer"
+          },
+          "legs": {
+            "items": {
+              "$ref": "#/components/schemas/LegConfig"
+            },
+            "maxItems": 24,
+            "minItems": 1,
+            "title": "Legs",
+            "type": "array"
+          },
+          "move_to_cost": {
+            "default": false,
+            "title": "Move To Cost",
+            "type": "boolean"
+          },
+          "loss_paise": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 1000000000,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Loss Paise"
+          },
+          "profit_paise": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 1000000000,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Profit Paise"
+          },
+          "trail_paise": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Trail"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "lock": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Lock"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "slippage_ticks": {
+            "default": 0,
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Slippage Ticks",
+            "type": "integer"
+          },
+          "slippage_bps": {
+            "default": 0,
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Slippage Bps",
+            "type": "integer"
+          },
+          "fee_schedule": {
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Fee Schedule",
+            "type": "string"
+          },
+          "capital_paise": {
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000000,
+            "title": "Capital Paise",
+            "type": "integer"
+          },
+          "dataset": {
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "title": "Dataset",
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol",
+          "venue",
+          "start_date",
+          "end_date",
+          "legs",
+          "fee_schedule",
+          "capital_paise",
+          "dataset"
+        ],
+        "title": "StrategyConfig",
+        "type": "object"
+      },
+      "TickResult": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "title": "Manifest Sha256"
+          },
+          "config": {
+            "$ref": "#/components/schemas/StrategyConfig"
+          },
+          "trades": {
+            "items": {
+              "$ref": "#/components/schemas/TickTrade"
+            },
+            "type": "array",
+            "title": "Trades"
+          },
+          "daily": {
+            "items": {
+              "$ref": "#/components/schemas/Daily"
+            },
+            "type": "array",
+            "title": "Daily"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Metrics"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "engine": {
+            "type": "string",
+            "title": "Engine",
+            "default": "tick"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "manifest_sha256",
+          "config",
+          "trades",
+          "daily",
+          "metrics"
+        ],
+        "title": "TickResult"
+      },
+      "TickSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "carry": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Carry"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "fail_leg_action": {
+            "default": "exit_placed_legs",
+            "enum": [
+              "keep_placed_legs",
+              "exit_placed_legs"
+            ],
+            "title": "Fail Leg Action",
+            "type": "string"
+          },
+          "entry_order_type": {
+            "default": "market",
+            "enum": [
+              "market",
+              "limit",
+              "sl_limit"
+            ],
+            "title": "Entry Order Type",
+            "type": "string"
+          },
+          "entry_limit_adjust": {
+            "default": 0,
+            "maximum": 100000,
+            "minimum": -100000,
+            "title": "Entry Limit Adjust",
+            "type": "number"
+          },
+          "entry_limit_percent": {
+            "default": false,
+            "title": "Entry Limit Percent",
+            "type": "boolean"
+          },
+          "entry_wait_seconds": {
+            "default": 0,
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Entry Wait Seconds",
+            "type": "number"
+          },
+          "on_entry_wait_action": {
+            "default": "none",
+            "enum": [
+              "none",
+              "cancel_order",
+              "convert_to_market"
+            ],
+            "title": "On Entry Wait Action",
+            "type": "string"
+          },
+          "reentry_wait_seconds": {
+            "default": 0,
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Reentry Wait Seconds",
+            "type": "number"
+          },
+          "order_execution_mode": {
+            "default": "start_time",
+            "enum": [
+              "start_time",
+              "combined_premium",
+              "underlying_level",
+              "combined_premium_crossover",
+              "rolling_straddle_breakout"
+            ],
+            "title": "Order Execution Mode",
+            "type": "string"
+          },
+          "execution_based_on": {
+            "default": "none",
+            "enum": [
+              "none",
+              "day_open",
+              "start_time"
+            ],
+            "title": "Execution Based On",
+            "type": "string"
+          },
+          "entry_target_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Entry Target Value"
+          },
+          "execution_adjust_price": {
+            "default": 0,
+            "title": "Execution Adjust Price",
+            "type": "number"
+          },
+          "execution_percent": {
+            "default": false,
+            "title": "Execution Percent",
+            "type": "boolean"
+          },
+          "execution_rounding": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Execution Rounding",
+            "type": "number"
+          },
+          "strategy_range_breakout": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StrategyBreakout"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "underlying_gap_conditions": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OpeningGap"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "qty_by_exposure": {
+            "default": 0,
+            "maximum": 1000000000,
+            "minimum": 0,
+            "title": "Qty By Exposure",
+            "type": "number"
+          },
+          "premium_hedge": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PremiumHedge"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "hedge_round": {
+            "default": 0,
+            "maximum": 100000,
+            "minimum": 0,
+            "title": "Hedge Round",
+            "type": "integer"
+          },
+          "leg_trail_sl": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Watch"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "leg_trail_target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Watch"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "trail_after_cost": {
+            "default": false,
+            "title": "Trail After Cost",
+            "type": "boolean"
+          },
+          "wait_monitor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Watch"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "force_wait": {
+            "default": false,
+            "title": "Force Wait",
+            "type": "boolean"
+          },
+          "force_seconds": {
+            "default": 0,
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Force Seconds",
+            "type": "integer"
+          },
+          "force_adjust": {
+            "default": 0,
+            "maximum": 100000,
+            "minimum": -100000,
+            "title": "Force Adjust",
+            "type": "number"
+          },
+          "force_percent": {
+            "default": false,
+            "title": "Force Percent",
+            "type": "boolean"
+          },
+          "reentry_start": {
+            "default": "09:15:10",
+            "format": "time",
+            "title": "Reentry Start",
+            "type": "string"
+          },
+          "reentry_end": {
+            "default": "15:25:00",
+            "format": "time",
+            "title": "Reentry End",
+            "type": "string"
+          },
+          "trigger_type": {
+            "default": "none",
+            "enum": [
+              "none",
+              "sl_price",
+              "entry_price"
+            ],
+            "title": "Trigger Type",
+            "type": "string"
+          },
+          "trigger_buffer": {
+            "default": 0,
+            "maximum": 100000,
+            "minimum": 0,
+            "title": "Trigger Buffer",
+            "type": "number"
+          },
+          "trigger_percent": {
+            "default": false,
+            "title": "Trigger Percent",
+            "type": "boolean"
+          },
+          "reentry_order": {
+            "default": "limit",
+            "enum": [
+              "market",
+              "limit",
+              "sl_limit"
+            ],
+            "title": "Reentry Order",
+            "type": "string"
+          },
+          "limit_adjust": {
+            "default": 0,
+            "maximum": 100000,
+            "minimum": -100000,
+            "title": "Limit Adjust",
+            "type": "number"
+          },
+          "limit_percent": {
+            "default": false,
+            "title": "Limit Percent",
+            "type": "boolean"
+          },
+          "leg_reexecute_delay": {
+            "default": 0,
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Leg Reexecute Delay",
+            "type": "number"
+          },
+          "leg_safety": {
+            "default": 3,
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Leg Safety",
+            "type": "integer"
+          },
+          "leg_reexecute": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Watch"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "no_reexecute_on_cost": {
+            "default": false,
+            "title": "No Reexecute On Cost",
+            "type": "boolean"
+          },
+          "reuse_strike": {
+            "default": false,
+            "title": "Reuse Strike",
+            "type": "boolean"
+          },
+          "skip_wait": {
+            "default": false,
+            "title": "Skip Wait",
+            "type": "boolean"
+          },
+          "portfolio_max": {
+            "default": 0,
+            "maximum": 200,
+            "minimum": 0,
+            "title": "Portfolio Max",
+            "type": "integer"
+          },
+          "entry_quote": {
+            "default": "first_tick",
+            "enum": [
+              "first_tick",
+              "as_of_start"
+            ],
+            "title": "Entry Quote",
+            "type": "string"
+          },
+          "action_policy": {
+            "default": "mtquant_122",
+            "enum": [
+              "mtquant_122",
+              "guide"
+            ],
+            "title": "Action Policy",
+            "type": "string"
+          },
+          "hedge_distance": {
+            "default": 5,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Hedge Distance",
+            "type": "integer"
+          },
+          "hedge_exit": {
+            "default": "leg_sq_off",
+            "enum": [
+              "leg_sq_off",
+              "portfolio_sq_off"
+            ],
+            "title": "Hedge Exit",
+            "type": "string"
+          },
+          "product": {
+            "default": "NRML",
+            "enum": [
+              "NRML",
+              "MIS"
+            ],
+            "title": "Product",
+            "type": "string"
+          },
+          "strategy_tag": {
+            "default": "DEFAULT",
+            "pattern": "^[A-Za-z0-9_ .()-]{1,60}$",
+            "title": "Strategy Tag",
+            "type": "string"
+          },
+          "buy_first": {
+            "default": true,
+            "title": "Buy First",
+            "type": "boolean"
+          },
+          "sequential": {
+            "default": false,
+            "title": "Sequential",
+            "type": "boolean"
+          },
+          "leg_delay": {
+            "default": 0,
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Leg Delay",
+            "type": "integer"
+          },
+          "per_lot": {
+            "default": false,
+            "title": "Per Lot",
+            "type": "boolean"
+          },
+          "broker_sl": {
+            "default": false,
+            "title": "Broker Sl",
+            "type": "boolean"
+          },
+          "broker_target": {
+            "default": false,
+            "title": "Broker Target",
+            "type": "boolean"
+          },
+          "slice_lots": {
+            "default": 0,
+            "maximum": 10000,
+            "minimum": 0,
+            "title": "Slice Lots",
+            "type": "integer"
+          },
+          "slice_seconds": {
+            "default": 1,
+            "maximum": 22500,
+            "minimum": 1,
+            "title": "Slice Seconds",
+            "type": "integer"
+          },
+          "slice_exit": {
+            "default": false,
+            "title": "Slice Exit",
+            "type": "boolean"
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Comparison"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "width": {
+            "default": 0,
+            "maximum": 100,
+            "minimum": -100,
+            "title": "Width",
+            "type": "number"
+          },
+          "reexecute_sl": {
+            "default": 0,
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Reexecute Sl",
+            "type": "integer"
+          },
+          "reexecute_target": {
+            "default": 0,
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Reexecute Target",
+            "type": "integer"
+          },
+          "reexecute_delay": {
+            "default": 0,
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Reexecute Delay",
+            "type": "number"
+          },
+          "safety_seconds": {
+            "default": 5,
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Safety Seconds",
+            "type": "integer"
+          },
+          "end_time": {
+            "anyOf": [
+              {
+                "format": "time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "End Time"
+          },
+          "max_lots": {
+            "default": 0,
+            "maximum": 10000,
+            "minimum": 0,
+            "title": "Max Lots",
+            "type": "integer"
+          },
+          "premium_gap": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Premium Gap",
+            "type": "number"
+          },
+          "underlying_range_breakout": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Range"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "leg_range_breakout": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Range"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "combined_wait_pct": {
+            "default": 0,
+            "exclusiveMinimum": -100,
+            "maximum": 1000,
+            "title": "Combined Wait Pct",
+            "type": "number"
+          },
+          "cancel_other": {
+            "default": false,
+            "title": "Cancel Other",
+            "type": "boolean"
+          },
+          "ce_profit": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Ce Profit",
+            "type": "number"
+          },
+          "ce_loss": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Ce Loss",
+            "type": "number"
+          },
+          "pe_profit": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Pe Profit",
+            "type": "number"
+          },
+          "pe_loss": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Pe Loss",
+            "type": "number"
+          },
+          "combined_sl_wait_seconds": {
+            "default": 0,
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Combined Sl Wait Seconds",
+            "type": "integer"
+          },
+          "sqoff_only_loss_making_legs": {
+            "default": false,
+            "title": "Sqoff Only Loss Making Legs",
+            "type": "boolean"
+          },
+          "leg_sl": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Watch"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "leg_target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Watch"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "combined_sl": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Watch"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "combined_target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Watch"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "reentry": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Watch"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "delay_seconds": {
+            "default": 0,
+            "maximum": 22500,
+            "minimum": 0,
+            "title": "Delay Seconds",
+            "type": "integer"
+          },
+          "at_original": {
+            "default": true,
+            "title": "At Original",
+            "type": "boolean"
+          },
+          "no_reentry_after_end": {
+            "default": true,
+            "title": "No Reentry After End",
+            "type": "boolean"
+          },
+          "no_reentry_on_cost": {
+            "default": true,
+            "title": "No Reentry On Cost",
+            "type": "boolean"
+          },
+          "trail_wait": {
+            "default": false,
+            "title": "Trail Wait",
+            "type": "boolean"
+          }
+        },
+        "title": "TickSettings",
+        "type": "object"
+      },
+      "TickTrade": {
+        "properties": {
+          "hedge": {
+            "type": "boolean",
+            "title": "Hedge",
+            "default": false
+          },
+          "session": {
+            "type": "string",
+            "format": "date",
+            "title": "Session"
+          },
+          "leg_id": {
+            "type": "string",
+            "title": "Leg Id"
+          },
+          "cycle": {
+            "type": "integer",
+            "title": "Cycle"
+          },
+          "reexecution": {
+            "type": "integer",
+            "title": "Reexecution",
+            "default": 0
+          },
+          "contract_id": {
+            "type": "string",
+            "title": "Contract Id"
+          },
+          "expiry": {
+            "type": "string",
+            "format": "date",
+            "title": "Expiry"
+          },
+          "strike_paise": {
+            "type": "integer",
+            "title": "Strike Paise"
+          },
+          "right": {
+            "type": "string",
+            "title": "Right"
+          },
+          "side": {
+            "type": "string",
+            "title": "Side"
+          },
+          "quantity": {
+            "type": "integer",
+            "title": "Quantity"
+          },
+          "lot_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lot Size"
+          },
+          "underlying_entry_paise": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Underlying Entry Paise"
+          },
+          "underlying_exit_paise": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Underlying Exit Paise"
+          },
+          "entry_time": {
+            "type": "string",
+            "title": "Entry Time"
+          },
+          "entry_quote_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entry Quote Time"
+          },
+          "exit_time": {
+            "type": "string",
+            "title": "Exit Time"
+          },
+          "exit_quote_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exit Quote Time"
+          },
+          "entry_min": {
+            "type": "integer",
+            "title": "Entry Min"
+          },
+          "exit_min": {
+            "type": "integer",
+            "title": "Exit Min"
+          },
+          "entry_paise": {
+            "type": "integer",
+            "title": "Entry Paise"
+          },
+          "exit_paise": {
+            "type": "integer",
+            "title": "Exit Paise"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "gross_paise": {
+            "type": "integer",
+            "title": "Gross Paise"
+          },
+          "fees": {
+            "$ref": "#/components/schemas/Fees"
+          },
+          "net_paise": {
+            "type": "integer",
+            "title": "Net Paise"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session",
+          "leg_id",
+          "cycle",
+          "contract_id",
+          "expiry",
+          "strike_paise",
+          "right",
+          "side",
+          "quantity",
+          "entry_time",
+          "exit_time",
+          "entry_min",
+          "exit_min",
+          "entry_paise",
+          "exit_paise",
+          "reason",
+          "gross_paise",
+          "fees",
+          "net_paise"
+        ],
+        "title": "TickTrade"
+      },
+      "TradeRecord": {
+        "properties": {
+          "session": {
+            "type": "string",
+            "format": "date",
+            "title": "Session"
+          },
+          "leg_id": {
+            "type": "string",
+            "title": "Leg Id"
+          },
+          "cycle": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Cycle"
+          },
+          "contract_id": {
+            "type": "string",
+            "title": "Contract Id"
+          },
+          "expiry": {
+            "type": "string",
+            "format": "date",
+            "title": "Expiry"
+          },
+          "strike_paise": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Strike Paise"
+          },
+          "right": {
+            "type": "string",
+            "enum": [
+              "CE",
+              "PE"
+            ],
+            "title": "Right"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ],
+            "title": "Side"
+          },
+          "quantity": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Quantity"
+          },
+          "entry_signal_min": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Entry Signal Min"
+          },
+          "entry_min": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Entry Min"
+          },
+          "exit_signal_min": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Exit Signal Min"
+          },
+          "exit_min": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Exit Min"
+          },
+          "entry_raw": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Entry Raw"
+          },
+          "exit_raw": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Exit Raw"
+          },
+          "entry_paise": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Entry Paise"
+          },
+          "exit_paise": {
+            "type": "integer",
+            "maximum": 1000000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Exit Paise"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "stop",
+              "target",
+              "basket_loss",
+              "basket_profit",
+              "lock",
+              "clock"
+            ],
+            "title": "Reason"
+          },
+          "gross_paise": {
+            "type": "integer",
+            "title": "Gross Paise"
+          },
+          "fees": {
+            "$ref": "#/components/schemas/Fees"
+          },
+          "net_paise": {
+            "type": "integer",
+            "title": "Net Paise"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session",
+          "leg_id",
+          "cycle",
+          "contract_id",
+          "expiry",
+          "strike_paise",
+          "right",
+          "side",
+          "quantity",
+          "entry_signal_min",
+          "entry_min",
+          "exit_signal_min",
+          "exit_min",
+          "entry_raw",
+          "exit_raw",
+          "entry_paise",
+          "exit_paise",
+          "reason",
+          "gross_paise",
+          "fees",
+          "net_paise"
+        ],
+        "title": "TradeRecord"
+      },
+      "Trail": {
+        "additionalProperties": false,
+        "properties": {
+          "every": {
+            "exclusiveMinimum": 0,
+            "title": "Every",
+            "type": "number"
+          },
+          "by": {
+            "exclusiveMinimum": 0,
+            "title": "By",
+            "type": "number"
+          }
+        },
+        "required": [
+          "every",
+          "by"
+        ],
+        "title": "Trail",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ValueStrike": {
+        "additionalProperties": false,
+        "properties": {
+          "value_type": {
+            "enum": [
+              "premium",
+              "nearest_premium",
+              "delta",
+              "iv",
+              "theta",
+              "nearest_delta",
+              "nearest_straddle_premium"
+            ],
+            "title": "Value Type",
+            "type": "string"
+          },
+          "value_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value Min"
+          },
+          "value_max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value Max"
+          },
+          "value_target": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value Target"
+          },
+          "match_condition": {
+            "default": "any",
+            "enum": [
+              "any",
+              "above_equal",
+              "below_equal"
+            ],
+            "title": "Match Condition",
+            "type": "string"
+          },
+          "max_depth": {
+            "default": 5,
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Max Depth",
+            "type": "integer"
+          },
+          "depth_side": {
+            "default": "both",
+            "enum": [
+              "both",
+              "itm",
+              "otm"
+            ],
+            "title": "Depth Side",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value_type"
+        ],
+        "title": "ValueStrike",
+        "type": "object"
+      },
+      "Watch": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "interval",
+              "minute_close"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "value": {
+            "maximum": 22500,
+            "minimum": 1,
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "type",
+          "value"
+        ],
+        "title": "Watch",
+        "type": "object"
+      }
+    }
+  }
+}

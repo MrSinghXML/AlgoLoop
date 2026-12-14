@@ -1,0 +1,51 @@
+.desk .classic{width:min(1400px,98vw);font:12px "Segoe UI",sans-serif;align-self:start;margin-top:min(2.3vh,20px)}
+.classic .caption{background:#232323;height:41px}
+.classicBody label{color:#326592;min-width:0}
+.classic .flags .check{font-weight:600}
+.classic .flags label:last-child{color:#2970a6}
+.classic .legpane th{color:#242424;font-size:12px;white-space:normal;line-height:1.22}
+.classic .legpane .PE{color:#9600b9!important}
+.classic .legpane .sell{color:#990b13!important}
+.classic .legpane .buy{color:#007522!important}
+.classic .legpane td:nth-child(8) select,.classic .legpane td:nth-child(9)>select{min-width:73px}
+.classic .legpane td input[type=time]{min-width:105px}
+.classic .legpane td input[type=number]::-webkit-inner-spin-button{width:10px}
+.classic .legpane td:nth-child(19) select,.classic .legpane td:nth-child(21) select{max-width:89px}
+.classic .legpane td:nth-child(20) input,.classic .legpane td:nth-child(22) input{width:72px}
+.classic .legpane td input:disabled{background:#fafafa}
+.classic .legpane td .strikeBtn{border:1px solid #a4a4a4;padding:1px 3px;display:flex;align-items:center;justify-content:space-between;border-radius:0;width:74px;height:22px;gap:1px}
+.strikeBtn span{overflow:hidden;text-overflow:clip}
+.strikeBox{position:fixed;background:white;color:#363636;border:1px solid #595959;z-index:22;box-shadow:2px 3px 6px #0002;width:330px;padding:8px;text-align:left;font:12px 'Segoe UI'}
+.classic .strikeBox label{display:flex;flex-direction:row;align-items:center;justify-content:space-between;margin:3px 0 10px}
+.classic .legpane .strikeBox select,.classic .legpane .strikeBox input{max-width:189px;width:189px}
+.classic .legpane .strikeBox .couple input,.classic .legpane .strikeBox .couple select{width:78px}
+.classic .legpane .strikeBox small{color:#a41b16;font-size:11px}
+.classic .legpane .strikeBox button{float:right;color:#1c529a;border:1px solid #aaa}
+.premiumHelp [role=tooltip]{display:none;position:fixed;top:20%;right:14%;width:min(540px,50vw);z-index:16;background:#3e3e3e;color:white;line-height:1.5;font:13px "Segoe UI";padding:16px;box-shadow:0 2px 7px #0003;pointer-events:none}
+.premiumHelp [role=tooltip] strong{font-size:19px}
+.premiumHelp [role=tooltip] p{color:white;margin:10px 0}
+.premiumHelp:hover [role=tooltip]{display:block;animation:delayHelp 950ms both}
+@keyframes delayHelp{0%,94%{visibility:hidden}100%{visibility:visible}}
+.classic .ctabs button span{transform:skewX(-12deg)}
+.classic .ctabs button{font-weight:500}
+.classic .ctabs button.picked{background:white;color:#151515;outline:1px dotted #555;outline-offset:-4px}
+.cpanel .timing .inlineFields{flex-wrap:wrap;align-items:end;justify-content:flex-start;gap:8px}
+.cpanel .timing .inlineFields>label input:not([type=time]){max-width:75px}
+.cpanel .timing input[type=time]{min-width:100px;font:600 12px "Segoe UI"}
+.classic .cpanel fieldset{border:1px solid #dcdcdc;border-radius:0}
+.classic .cpanel fieldset legend{padding:0 3px;font-size:10px;color:#353535}
+.nativePanels,.couple{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px}
+.nativePanels:empty{display:none}
+.nativePanels>div,.nativePanels>fieldset{max-width:425px;flex:1 1 200px}
+.nativePanels fieldset{margin-bottom:5px}
+.nativePanels label{margin-bottom:6px}
+.nativePanels input:not([type=checkbox]),.nativePanels select{width:116px}
+.nativePanels input[type=number]{border:0;border-bottom:1px solid #d7d7d7}
+.nativePanels .check{font-weight:500}
+.nativePanels .couple{align-items:flex-end;gap:10px}
+.nativePanels p,.nativePanels small{font:11px 'Segoe UI';color:#244592;white-space:normal;max-width:330px;margin:6px 0}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.classic .cfoot button{min-width:84px;background:#424242}
+.classic .cfoot button:nth-last-child(-n+2){background:#577789;border-color:#577789}
+@media(min-width:1650px){.desk .classic{width:min(1750px,96vw);font-size:14px}.classic .caption{height:50px}.classic .caption strong{font-size:19px}.classicBody{padding:10px 18px}.classic .classicTop{min-height:121px}.classic .legpane{min-height:131px;margin-bottom:16px}.classicBody label,.classicBody .legpane th,.classic .ctabs button,.classic .classicBody select,.classic .classicBody input,.classic .notes,.classic .classicBody button{font-size:14px}.classic .legpane td{height:36px}.classic .classicBody select,.classic .classicBody input:not([type=checkbox],[type=radio]){height:27px}.classic .ctabs button{height:35px}.classic .cpanel{min-height:217px}.classic .cfoot{min-height:70px}.classic .cfoot button{height:50px}.classic .cpanel fieldset legend{font-size:12px}.classic .cpanel .timing .inlineFields{gap:18px}.classic .timing input[type=time]{min-width:115px}.classic .classicTop .inlineFields label{max-width:135px}.classic .classicTop .inlineFields label:nth-child(5){max-width:175px}}
+@media(max-width:1300px){.classic .cpanel .timing .inlineFields{gap:6px}.classic .classicTop .inlineFields{flex-wrap:wrap;justify-content:flex-start}.classic .timing .inlineFields fieldset{height:auto}.classic .cpanel .timing{min-width:940px}.classic .ctabs button{padding-inline:6px}}

@@ -1,0 +1,13 @@
+AlgoLoop for Windows 10 and 11, 64-bit x86
+
+Run START.bat inside the extracted AlgoLoop folder. Use a writable location on a local disk. A short folder path such as C:\Apps works well. Keep the console open while you work. Press Ctrl+C to stop. The launcher opens your default browser and prints the local address. The usual port is 8742. If that port belongs to another installation, AlgoLoop chooses a free one.
+
+The folder includes Python 3.12, libraries, the built React interface, the FastAPI backend, the tick and minute engines, tests and source. It runs offline without Node, pip, administrator access or system Python. The separate START.bat download is optional. Place it next to the original ZIP to extract and start the app using Windows tar, or use Extract All and the copy inside the ZIP.
+
+No market archives, generated results, personal strategies, browser profiles or external account files are included. The empty report layout is part of the app. A backtest requires compatible local data. No data is downloaded on startup.
+
+Tick archives go in TICK_DATA and use YYYY-MM-DD_tick_data.zip. Minute dataset folders containing manifest.json go in AlgoLoopData. The launcher can also read existing D:\TICK_DATA and D:\AlgoLoopData folders if the corresponding portable folders are empty, or use ALGOLOOP_TICKS and ALGOLOOP_DATA environment variables. Reports stay in storage\Reports. Saved portfolios, user settings and tags can be browser-local and depend on the browser profile and port. Use Import and Export to move portfolios.
+
+The optional external mtQuant reference app is not required for local backtesting. The comparison scripts and tests that use saved reference runs require separate inputs. This is the current development build. Full feature and fill parity with mtQuant has not been established.
+
+For diagnostics, run START.bat --check from a command prompt. This runs an isolated check without launching a browser. To edit the interface, use v2\web\src. Rebuilding the interface from source requires Node and npm. The included prebuilt interface does not require them. The active backend is v2\algoloop. The Python files at the top level include the tick engine and older development utilities. Use START.bat for normal operation.

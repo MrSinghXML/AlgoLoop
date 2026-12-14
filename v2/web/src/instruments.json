@@ -1,0 +1,32 @@
+[
+  {
+    "symbol": "NIFTY",
+    "venue": "NFO",
+    "weekly": true
+  },
+  {
+    "symbol": "BANKNIFTY",
+    "venue": "NFO",
+    "weekly": false
+  },
+  {
+    "symbol": "FINNIFTY",
+    "venue": "NFO",
+    "weekly": false
+  },
+  {
+    "symbol": "MIDCPNIFTY",
+    "venue": "NFO",
+    "weekly": false
+  },
+  {
+    "symbol": "SENSEX",
+    "venue": "BFO",
+    "weekly": true
+  },
+  {
+    "symbol": "BANKEX",
+    "venue": "BFO",
+    "weekly": false
+  }
+]

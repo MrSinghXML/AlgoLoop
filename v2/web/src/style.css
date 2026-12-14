@@ -1,0 +1,64 @@
+@import "tailwindcss";
+:root{font:14px "Segoe UI",sans-serif;color:#253344;background:#f4f6f8;font-variant-numeric:tabular-nums}
+header,nav,footer,.heading,.row,.tabs,button,.warn{display:flex;align-items:center}
+header,footer{gap:10px;padding:9px 22px;background:#202326;color:white}
+header b{font-size:22px;letter-spacing:-.5px}header span{font:600 16px Georgia;border-left:1px solid #60696e;padding-left:14px}
+header small{margin-left:auto;font-size:13px;color:#cfdbde}
+nav{background:#404245;padding:0 14px;overflow:auto}
+button{gap:6px;justify-content:center;border:1px solid #c8d0d6;background:#fff;color:#254562;cursor:pointer;padding:7px 13px;font-weight:500;border-radius:3px;white-space:nowrap}
+button:hover:not(:disabled),button.active{background:#e4f0fc;color:#005ea3;border-color:#4492cf}
+button:disabled{opacity:.55;cursor:default}
+nav button{border:0;border-bottom:3px solid transparent;color:#eaedf0;border-radius:0;background:transparent;padding:15px 20px;text-transform:uppercase;font-size:13px;letter-spacing:.35px}
+nav button.current{border-color:#58c9cf;background:#505458;color:white}
+main{background:white;border:1px solid #c8d1da;margin:18px 20px 55px;padding:18px;min-height:calc(100vh - 190px)}
+.heading{gap:14px;margin-bottom:18px;flex-wrap:wrap}
+h1{font-size:19px;font-weight:600;margin-right:auto}
+.row{align-items:flex-end;flex-wrap:wrap;gap:12px;margin:10px 0 14px}
+label{color:#285778;display:grid;gap:5px;font-size:13px}
+input,select{height:32px;border:1px solid #aab9c4;color:#172636;background:white;padding:3px 7px;border-radius:2px;min-width:0;font-size:14px}
+input[type=number]{width:105px}
+select{text-transform:capitalize}
+input[type=checkbox]{width:16px;height:16px;accent-color:#067c69}
+label.check{display:flex;align-items:center;gap:7px;min-height:32px}
+.green{padding:8px 18px;background:#20793e;border-color:#186d36;color:white}
+button.green:hover:not(:disabled){background:#146634;color:white;border-color:#0d542a}
+.master{background:#f5f8fa;padding:14px 16px;border:1px solid #d4dfe7;gap:18px}
+.master button{margin-left:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;white-space:nowrap}
+td,th{padding:10px 8px;border-bottom:1px solid #d6dfe5}
+th{font-weight:600;background:#f4f7fa;color:#38516a}
+.gridbox{min-height:182px;max-height:365px;border:1px solid #d3dee5}
+.gridbox th{position:sticky;top:0}
+.legs td{padding:9px 6px}
+.legs label{display:block;font-size:0}
+.legs input[type=number]{width:74px}
+.legs select,.legs input{font-size:13px;padding:2px 4px}
+.legs button{background:transparent;border:1px solid transparent;color:#126aa2;padding:5px}
+.legs button:hover{border-color:#7ca5c0}
+.legs .sell select{color:#b72c33;font-weight:600}
+.legs .buy select{color:#1168b3;font-weight:600}
+tr.selected{background:#edf6ff;box-shadow:inset 3px 0 #1c79ab}
+.tabs{margin-top:18px;overflow:auto}
+.tabs button{padding:11px 16px;border-radius:0;background:#f0f3f5}
+.tabs button.active{background:white;border-top:3px solid #237ab8;border-bottom:1px solid white}
+.panel{border:1px solid #c8d0d6;min-height:213px;padding:15px}
+fieldset{border:1px solid #cfdae2;padding:6px 15px;min-width:0}
+legend{color:#1d5f8d;padding:0 6px;font-weight:600}
+p,details{color:#556775;font-size:13px;margin:13px 0}
+.actions{margin:16px 0 0;padding:13px;background:#f1f4f6}
+.actions span{font-size:13px;color:#795218;text-align:right;padding-bottom:8px}
+.actions input{width:240px}
+footer{position:fixed;bottom:0;width:100%;background:#1b435d;font-size:13px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));background:#d8e0e6;gap:1px;border:1px solid #d8e0e6;margin-bottom:18px}
+.metrics div{background:#f9fbfc;padding:12px 15px;text-transform:capitalize;color:#415766}
+.metrics b,.heat b{display:block;font-size:17px;color:#112c40;margin-top:5px}
+.heat{padding:12px 18px;min-width:132px}
+.curve{border:1px solid #d9e1e6;padding:16px;min-width:0}
+.curve b{float:right}
+.curve svg{width:100%;overflow:visible;margin-top:12px}
+.warn{background:#fff2d7;color:#7a4103;gap:8px;padding:12px;margin-bottom:16px}
+.saved{padding:14px;border-bottom:1px solid #ddd;align-items:center}
+.saved button{margin-left:auto}
+summary{cursor:pointer}pre{overflow:auto}
+:focus-visible{outline:2px solid #237cb5;outline-offset:2px}
+@media(max-width:760px){main{margin:6px 0 45px;padding:10px}header span{display:none}nav button{padding:12px 10px;font-size:12px}.master button{margin-left:0}header,footer{padding:8px}.panel{padding:8px}fieldset{width:100%}main{overflow:auto}.actions span{text-align:left}.actions input{width:100%}.row{gap:9px}}
